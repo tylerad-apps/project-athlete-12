@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="PROJECT ATHLETE 12 — training, nutrition, recovery and progress tracking.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>PROJECT ATHLETE 12</title>
+  <style>
+    :root{--bg:#0c100e;--panel:#151c18;--panel2:#1b241f;--line:#29352e;--text:#f1f5f1;--muted:#9aa89e;--green:#b5f36b;--green2:#263c22;--orange:#ffb86b;--red:#ff8178;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17221b 0,#0c100e 52%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .app{max-width:760px;margin:auto;padding:18px 16px 28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}
+    .eyebrow{font-size:10px;letter-spacing:.22em;color:var(--green);font-weight:800}.brand{font-size:22px;font-weight:900;letter-spacing:.05em;line-height:1.1;margin-top:3px}
+    .sub{color:var(--muted);font-size:12px;margin-top:4px}.pill{border:1px solid #42533f;background:#1b2a1d;color:var(--green);border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700}
+    .screen{display:none}.screen.active{display:block}
+    h1{font-size:25px;line-height:1.15;margin:8px 0 5px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 7px}
+    p{margin:5px 0;color:var(--muted)}.muted{color:var(--muted)}.small{font-size:12px}.section{margin:18px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:15px;min-width:0}
+    .metric{font-size:24px;font-weight:850;letter-spacing:-.04em}.metric-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+    .accent{color:var(--green)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}
+    .bar{height:7px;background:#2a342e;border-radius:20px;overflow:hidden;margin-top:8px}.bar>span{display:block;height:100%;background:var(--green);border-radius:20px;width:0}
+    .btn{border:0;border-radius:12px;background:var(--green);color:#10150e;padding:11px 14px;font-weight:800}.btn.secondary{background:#26332b;color:var(--text);border:1px solid #3a4a3e}.btn.ghost{background:transparent;color:var(--green);border:1px solid #40513f}.btn.danger{background:#452522;color:#ffd2cc}
+    .btn.smallbtn{padding:8px 10px;font-size:12px}.btnblock{width:100%}
+    .field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+    input,select,textarea{width:100%;background:#0e1410;color:var(--text);border:1px solid #354238;border-radius:10px;padding:11px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--green)}textarea{min-height:80px;resize:vertical}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(13,18,15,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+    .navinner{display:grid;grid-template-columns:repeat(6,1fr);width:min(760px,100%);gap:3px}
+    .nav button{background:transparent;border:0;color:#87958b;border-radius:12px;padding:7px 2px;font-size:10px;font-weight:700;display:grid;justify-items:center;gap:3px}
+    .nav button .ico{font-size:17px}.nav button.active{background:#1c2a20;color:var(--green)}
+    .exercise{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
+    .exercise input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin-top:2px;flex:none}
+    .exercise strong{display:block;font-size:13px}.exercise span{font-size:11px;color:var(--muted)}
+    .recipe{overflow:hidden}.recipe-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.macroline{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:10px 0}.macroline b{color:var(--text)}
+    details{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}summary{color:var(--green);font-size:12px;font-weight:800;cursor:pointer}
+    .tag{font-size:10px;color:var(--green);background:#263a27;padding:4px 7px;border-radius:999px;white-space:nowrap}
+    .notice{border-left:3px solid var(--orange);padding:10px 12px;background:#28231b;border-radius:8px;color:#e7d7c4;font-size:12px}
+    .chart{width:100%;height:150px;display:block}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e7f6d7;color:#172013;padding:10px 14px;border-radius:12px;font-weight:700;font-size:12px;z-index:20;display:none}
+    @media(min-width:600px){.app{padding-top:26px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.recipegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="eyebrow">12-WEEK PERFORMANCE SYSTEM</div><div class="brand">PROJECT ATHLETE <span class="accent">12</span></div><div class="sub">Train with intent. Recover with purpose.</div></div>
+    <span class="pill" id="weekPill">WEEK 1 / 12</span>
+  </header>
+
+  <main>
+    <section class="screen active" id="home">
+      <div class="row"><div><div class="eyebrow">YOUR DASHBOARD</div><h1>Build your best.</h1><p id="todayLabel">Today's focus</p></div><button class="btn ghost smallbtn" onclick="showTab('progress')">＋ Log progress</button></div>
+      <div class="grid section">
+        <div class="card"><div class="metric" id="homeWeight">95.0</div><div class="metric-label">Weight · kg</div></div>
+        <div class="card"><div class="metric" id="homeCalories">0</div><div class="metric-label">Calories today</div></div>
+        <div class="card"><div class="metric" id="homeProtein">0g</div><div class="metric-label">Protein today</div></div>
+        <div class="card"><div class="metric" id="homeSteps">6,500</div><div class="metric-label">Steps today</div></div>
+      </div>
+      <div class="card section"><div class="row"><h2>Today's session</h2><span class="tag" id="todayTag">Strength</span></div><h3 id="todayWorkout">Lower-body strength + power</h3><p id="todayDesc">Controlled strength work, crisp movement and a strong finish.</p><div class="row" style="margin-top:14px"><span class="small muted" id="sessionCount">0 / 7 exercises complete</span><button class="btn smallbtn" onclick="showTab('train')">Open training</button></div></div>
+      <div class="section"><h2>12-week focus</h2><div class="card"><div class="row"><span class="small muted">Target weight range</span><strong class="accent">87–89 kg</strong></div><p class="small">A gradual fat-loss target while protecting strength and muscle. Adjust based on your weekly trend and recovery.</p><div class="bar"><span id="weekBar" style="width:8%"></span></div><div class="row small muted" style="margin-top:7px"><span>Foundation → Development → Performance</span><span id="weekText">Week 1</span></div></div></div>
+      <div class="notice section">Back-care note: use symptom response as your guide. Stop or scale an exercise if it aggravates symptoms. New weakness, saddle numbness, or bladder/bowel changes need urgent medical assessment.</div>
+    </section>
+
+    <section class="screen" id="train">
+      <div class="eyebrow">TRAINING LOG</div><h1>Do the work.</h1><p>Six training days, one recovery day. Choose a day to view its session.</p>
+      <div class="formgrid section"><div class="field"><label>Program week</label><select id="weekSelect" onchange="setWeek(this.value)"></select></div><div class="field"><label>Training day</label><select id="daySelect" onchange="renderWorkout()"></select></div></div>
+      <div class="card"><div class="row"><div><span class="tag" id="phaseTag">FOUNDATION</span><h2 style="margin-top:9px" id="workoutTitle">Lower-body strength + power</h2></div><span class="small muted" id="workoutType">Strength</span></div><p id="workoutNote" class="small">Keep reps smooth and leave 2–3 reps in reserve.</p><div id="exerciseList" class="section"></div><div class="field"><label>Session notes</label><textarea id="trainingNotes" placeholder="Loads, effort, how your back felt..."></textarea></div><div class="row" style="margin-top:12px"><button class="btn secondary smallbtn" onclick="resetWorkout()">Reset checks</button><button class="btn smallbtn" onclick="saveNotes()">Save session</button></div></div>
+      <div class="card section"><h2>Training principles</h2><p class="small">Most strength sets at RPE 7; avoid grinding or training to failure. Add load gradually only when technique and symptoms remain stable. Sprinting and jumping progressions should be conservative and cleared with your treating clinician given your recurring back episodes.</p></div>
+    </section>
+
+    <section class="screen" id="fuel">
+      <div class="eyebrow">DAILY NUTRITION</div><h1>Fuel the output.</h1><p>Starting targets are estimates. Adjust using your weight trend, hunger and training performance.</p>
+      <div class="grid section">
+        <div class="card"><div class="metric">2,450</div><div class="metric-label">Calorie target</div><div class="bar"><span id="calBar"></span></div><p class="small" id="calText">0 / 2,450 kcal</p></div>
+        <div class="card"><div class="metric">180g</div><div class="metric-label">Protein target</div><div class="bar"><span id="proBar"></span></div><p class="small" id="proText">0 / 180 g</p></div>
+      </div>
+      <div class="card"><h2>Log today's intake</h2><div class="formgrid">
+        <div class="field"><label>Calories (kcal)</label><input id="calInput" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>Protein (g)</label><input id="proInput" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>Carbs (g)</label><input id="carbInput" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>Fat (g)</label><input id="fatInput" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+      </div><button class="btn btnblock" style="margin-top:12px" onclick="saveFuel()">Save nutrition</button></div>
+      <div class="card section"><h2>Daily guide</h2><div class="row"><span class="muted small">Protein</span><strong>180 g</strong></div><div class="row"><span class="muted small">Carbohydrates</span><strong>~265 g</strong></div><div class="row"><span class="muted small">Fat</span><strong>~75 g</strong></div><p class="small" style="margin-top:10px">Prioritise protein across 3–5 meals, plenty of vegetables and fruit, and carbohydrates around training. These are starting estimates, not medical nutrition advice.</p></div>
+    </section>
+
+    <section class="screen" id="recipes">
+      <div class="eyebrow">NUTRITION / RECIPES</div><h1>Eat for performance.</h1><p>Practical meals with estimated macros per serving. Change serving count to scale the numbers.</p>
+      <div class="field section"><label>Find a recipe</label><input id="recipeSearch" placeholder="Search meals or ingredients..." oninput="renderRecipes()"></div>
+      <div class="formgrid section"><div class="field"><label>Meal type</label><select id="recipeFilter" onchange="renderRecipes()"><option value="All">All meals</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div class="field"><label>Macro focus</label><select id="macroFilter" onchange="renderRecipes()"><option value="All">Any macro balance</option><option value="high">High protein (35g+)</option><option value="lowcal">Under 500 kcal</option></select></div></div>
+      <div class="stack recipegrid" id="recipeList"></div>
+      <p class="small muted section">Macros are estimates and vary by brand, ingredient size and preparation. For accurate tracking, weigh ingredients and use the nutrition labels of the products you buy.</p>
+    </section>
+
+    <section class="screen" id="recover">
+      <div class="eyebrow">RECOVERY & MOBILITY</div><h1>Move well. Stay ready.</h1><p>Keep mobility comfortable. Do not force range or stretch into pain.</p>
+      <div class="card section"><h2>Daily mobility circuit</h2><div id="mobilityList"></div><div class="row"><span class="small muted" id="mobilityCount">0 / 6 complete</span><button class="btn secondary smallbtn" onclick="resetMobility()">Reset</button></div></div>
+      <div class="card section"><h2>Back check-in</h2><div class="field"><label>Current discomfort · 0–10</label><input id="painInput" type="range" min="0" max="10" value="0" oninput="document.getElementById('painValue').textContent=this.value"><div class="row"><span class="small muted">No discomfort</span><strong id="painValue">0</strong><span class="small muted">Severe</span></div></div><div class="field" style="margin-top:12px"><label>Where do you feel it?</label><select id="painArea"><option>None</option><option>Lower left back / upper buttock</option><option>Lower right back / upper buttock</option><option>Centre lower back</option><option>Other / unsure</option></select></div><div class="field" style="margin-top:12px"><label>Notes / triggers</label><textarea id="painNotes" placeholder="What changed? What helped? Any impact on movement?"></textarea></div><button class="btn btnblock" style="margin-top:12px" onclick="saveCheckin()">Save check-in</button></div>
+      <div class="notice section">Because your back episodes have sometimes made walking difficult, keep your physio/GP involved in exercise progressions. Seek urgent assessment for new leg weakness, saddle numbness, or bladder/bowel changes.</div>
+    </section>
+
+    <section class="screen" id="progress">
+      <div class="eyebrow">MEASURE / REVIEW</div><h1>Progress, not perfection.</h1><p>Use trends rather than reacting to one day's reading.</p>
+      <div class="card section"><h2>Log measurements</h2><div class="formgrid"><div class="field"><label>Weight · kg</label><input id="weightInput" type="number" step=".1" inputmode="decimal" placeholder="95.0"></div><div class="field"><label>Waist · cm</label><input id="waistInput" type="number" step=".1" inputmode="decimal" placeholder="Optional"></div><div class="field"><label>Steps</label><input id="stepsInput" type="number" inputmode="numeric" placeholder="6500"></div><div class="field"><label>Sleep · hours</label><input id="sleepInput" type="number" step=".1" inputmode="decimal" placeholder="7"></div></div><button class="btn btnblock" style="margin-top:12px" onclick="addProgress()">Add today's entry</button></div>
+      <div class="card section"><div class="row"><h2>Weight trend</h2><span class="small muted">kg</span></div><svg class="chart" id="weightChart" viewBox="0 0 320 150" preserveAspectRatio="none"></svg><div id="weightHistory" class="small muted"></div></div>
+      <div class="card section"><h2>Weekly review</h2><textarea id="weeklyReview" placeholder="What went well? What needs adjusting? How did your back respond?"></textarea><button class="btn secondary btnblock" style="margin-top:10px" onclick="saveReview()">Save weekly review</button></div>
+      <div class="card section"><h2>Data & privacy</h2><p class="small">Your logs are stored locally in this browser on this device. They are not sent to a server. Clearing browser/site data or uninstalling the app may erase them. Use Export backup regularly.</p><div class="row" style="margin-top:12px"><button class="btn secondary smallbtn" onclick="exportData()">Export backup</button><label class="btn ghost smallbtn" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><button class="btn danger smallbtn" style="margin-top:10px" onclick="clearData()">Clear all app data</button></div>
+    </section>
+  </main>
+</div>
+<nav class="nav"><div class="navinner">
+  <button class="active" data-tab="home" onclick="showTab('home')"><span class="ico">⌂</span>Home</button>
+  <button data-tab="train" onclick="showTab('train')"><span class="ico">▣</span>Train</button>
+  <button data-tab="fuel" onclick="showTab('fuel')"><span class="ico">◒</span>Fuel</button>
+  <button data-tab="recipes" onclick="showTab('recipes')"><span class="ico">♨</span>Recipes</button>
+  <button data-tab="recover" onclick="showTab('recover')"><span class="ico">↗</span>Recover</button>
+  <button data-tab="progress" onclick="showTab('progress')"><span class="ico">⌁</span>Progress</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='projectAthlete12.v1';
+const defaults={week:1,day:0,weight:95,calories:0,protein:0,carbs:0,fat:0,steps:6500,waist:'',sleep:7,weightLog:[],done:{},mobilityDone:[],pain:0,painArea:'Lower left back / upper buttock',painNotes:'',notes:{},review:''};
+let state=load();
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));refreshHome()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function showTab(tab){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='home')refreshHome();if(tab==='train')renderWorkout();if(tab==='recipes')renderRecipes();if(tab==='recover')renderMobility();if(tab==='progress')renderProgress();window.scrollTo(0,0)}
+const days=[
+ {name:'Monday',title:'Lower-body strength + power',type:'Strength',desc:'Controlled lower-body strength and trunk stability.',ex:[['Box jumps','3 × 3 · low box, only if cleared and symptom-free'],['Bulgarian split squats','3 × 8 each side'],['Leg press','3 × 10 · comfortable range'],['Seated hamstring curl','3 × 12'],['Leg extension','3 × 12'],['Calf raises','3 × 15'],['Side plank','3 × 20–30 sec each side']]},
+ {name:'Tuesday',title:'Upper-body strength + aerobic base',type:'Strength',desc:'Strong upper-body work followed by easy aerobic cycling.',ex:[['Bench press','4 × 6'],['Pull-ups / assisted pull-ups','4 × 6–10'],['Incline dumbbell press','3 × 10'],['Chest-supported row','3 × 10'],['Seated shoulder press','3 × 10 · if comfortable'],['Face pulls','3 × 15'],['Easy cycling','20–25 min Zone 2']]},
+ {name:'Wednesday',title:'Speed mechanics',type:'Athletic',desc:'Technique and low-volume acceleration only after clinician clearance.',ex:[['Dynamic warm-up','10–12 min'],['Marching / wall drills','3 × 10 m'],['Relaxed strides','4 × 10 m at easy effort, if cleared'],['Lateral shuffle','3 × 10 m each way'],['Cool-down walk','5 min']]},
+ {name:'Thursday',title:'Recovery + mobility',type:'Recovery',desc:'Easy movement, breathing and comfortable mobility.',ex:[['Easy cycling or walk','20–30 min'],['Bird dog','2 × 8 each side'],['Side plank','2 × 20 sec each side'],['Hip 90/90 switches','2 × 8'],['Couch stretch','2 × 30 sec each side'],['Thoracic rotations','2 × 8 each side']]},
+ {name:'Friday',title:'Full-body strength',type:'Strength',desc:'Stable positions, controlled reps and no grinding.',ex:[['Medicine-ball chest pass','3 × 5 · if comfortable'],['Hip thrust','3 × 10 · if tolerated'],['Dumbbell bench press','3 × 10'],['Chest-supported row','3 × 10'],['Supported step-ups','3 × 8 each side'],['Pallof press','3 × 12 each side']]},
+ {name:'Saturday',title:'Athletic conditioning',type:'Conditioning',desc:'Moderate conditioning; keep the session crisp, not exhaustive.',ex:[['Sled push','5 × 15–20 m · moderate'],['Farmer carry','4 × 20–30 m'],['Row or bike intervals','6 × 1 min moderate / 1 min easy'],['Easy mobility','8–10 min']]},
+ {name:'Sunday',title:'Rest day',type:'Rest',desc:'Rest, easy walking and optional gentle mobility.',ex:[['Easy walk','Optional 20–30 min'],['Gentle mobility','Optional 5–10 min']]}
+];
+const mobility=[['Couch stretch','2 × 30–45 sec each side'],['90/90 hip rotations','2 × 8–10'],['Hamstring mobility','2 × 30 sec each side · gentle'],['Adductor rock-backs','2 × 10'],['Knee-to-wall ankle mobility','2 × 10 each side'],['Thoracic rotations','2 × 8 each side']];
+const recipes=[
+ {name:'Greek yoghurt power bowl',type:'Breakfast',kcal:430,p:42,c:48,f:9,time:'5 min',ingredients:'250 g high-protein Greek yoghurt, 40 g oats, 100 g berries, 10 g chia seeds, cinnamon.',method:'Spoon yoghurt into a bowl. Top with oats, berries and chia. Add a splash of milk if desired.',tag:'High protein'},
+ {name:'Egg & avocado breakfast wrap',type:'Breakfast',kcal:485,p:32,c:43,f:20,time:'10 min',ingredients:'2 eggs, 100 g egg whites, wholemeal wrap, 30 g avocado, spinach, salsa.',method:'Scramble eggs and egg whites with spinach. Add to the wrap with avocado and salsa.',tag:'Balanced'},
+ {name:'Chicken rice performance bowl',type:'Lunch',kcal:560,p:48,c:67,f:11,time:'20 min',ingredients:'150 g cooked chicken breast, 180 g cooked rice, cucumber, tomato, spinach, 2 tbsp yoghurt dressing.',method:'Season and cook chicken. Serve over rice with chopped vegetables and yoghurt dressing.',tag:'High protein'},
+ {name:'Tuna & white bean salad',type:'Lunch',kcal:440,p:43,c:38,f:12,time:'10 min',ingredients:'1 tin tuna in springwater, 120 g cannellini beans, tomato, rocket, red onion, lemon, 1 tsp olive oil.',method:'Drain tuna and beans. Toss with vegetables, lemon and olive oil.',tag:'No-cook'},
+ {name:'Lean beef & sweet potato plate',type:'Dinner',kcal:610,p:46,c:61,f:18,time:'25 min',ingredients:'160 g lean beef mince, 250 g sweet potato, green beans, tomato, garlic, paprika.',method:'Roast cubed sweet potato. Brown mince with garlic and paprika; serve with steamed beans.',tag:'Recovery meal'},
+ {name:'Salmon, rice & greens',type:'Dinner',kcal:640,p:42,c:62,f:22,time:'20 min',ingredients:'150 g salmon, 150 g cooked rice, broccoli, lemon, soy sauce (reduced salt).',method:'Bake or pan-cook salmon until done. Serve with rice and steamed broccoli.',tag:'Omega-3'},
+ {name:'Protein smoothie',type:'Snack',kcal:290,p:34,c:30,f:5,time:'3 min',ingredients:'1 scoop whey, 1 banana, 200 ml low-fat milk or fortified soy milk, ice.',method:'Blend until smooth. Adjust liquid to preferred thickness.',tag:'Quick fuel'},
+ {name:'Cottage cheese & fruit',type:'Snack',kcal:230,p:28,c:24,f:3,time:'2 min',ingredients:'200 g low-fat cottage cheese, 1 apple or pear, cinnamon.',method:'Serve cottage cheese with sliced fruit and cinnamon.',tag:'High protein'}
+];
+function init(){
+ let ws=document.getElementById('weekSelect');for(let i=1;i<=12;i++)ws.add(new Option('Week '+i,i));ws.value=state.week;
+ let ds=document.getElementById('daySelect');days.forEach((d,i)=>ds.add(new Option(d.name,i)));ds.value=state.day;
+ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ ['calInput','proInput','carbInput','fatInput'].forEach((id,i)=>document.getElementById(id).value=[state.calories,state.protein,state.carbs,state.fat][i]||'');
+ document.getElementById('weightInput').value=state.weight;
+ document.getElementById('stepsInput').value=state.steps;
+ document.getElementById('sleepInput').value=state.sleep;
+ document.getElementById('painInput').value=state.pain;
+ document.getElementById('painValue').textContent=state.pain;
+ document.getElementById('painArea').value=state.painArea;
+ document.getElementById('painNotes').value=state.painNotes;
+ document.getElementById('weeklyReview').value=state.review;
+ renderWorkout();renderMobility();renderRecipes();refreshHome();renderProgress();
+}
+function setWeek(v){state.week=+v;persist();renderWorkout();document.getElementById('weekPill').textContent='WEEK '+state.week+' / 12'}
+function renderWorkout(){
+ state.day=+document.getElementById('daySelect').value;
+ const d=days[state.day],phase=state.week<=4?'FOUNDATION':state.week<=8?'DEVELOPMENT':'PERFORMANCE';
+ document.getElementById('phaseTag').textContent=phase;document.getElementById('workoutTitle').textContent=d.title;document.getElementById('workoutType').textContent=d.type;document.getElementById('workoutNote').textContent=d.desc;
+ document.getElementById('exerciseList').innerHTML=d.ex.map((e,i)=>{let k=state.week+'-'+state.day+'-'+i;return `<label class="exercise"><input type="checkbox" ${state.done[k]?'checked':''} onchange="toggleExercise('${k}',this.checked)"><span><strong>${e[0]}</strong><span>${e[1]}</span></span></label>`}).join('');
+ document.getElementById('trainingNotes').value=state.notes[state.week+'-'+state.day]||'';
+}
+function toggleExercise(k,v){state.done[k]=v;persist();renderWorkout()}
+function resetWorkout(){days[state.day].ex.forEach((e,i)=>delete state.done[state.week+'-'+state.day+'-'+i]);persist();renderWorkout()}
+function saveNotes(){state.notes[state.week+'-'+state.day]=document.getElementById('trainingNotes').value;persist();toast('Session saved')}
+function refreshHome(){
+ document.getElementById('homeWeight').textContent=Number(state.weight||95).toFixed(1);document.getElementById('homeCalories').textContent=Number(state.calories||0).toLocaleString();document.getElementById('homeProtein').textContent=(state.protein||0)+'g';document.getElementById('homeSteps').textContent=Number(state.steps||0).toLocaleString();
+ document.getElementById('weekPill').textContent='WEEK '+state.week+' / 12';document.getElementById('weekText').textContent='Week '+state.week;document.getElementById('weekBar').style.width=(state.week/12*100)+'%';
+ let d=days[new Date().getDay()===0?6:new Date().getDay()-1];document.getElementById('todayWorkout').textContent=d.title;document.getElementById('todayTag').textContent=d.type;document.getElementById('todayDesc').textContent=d.desc;
+ let done=d.ex.filter((e,i)=>state.done[state.week+'-'+(new Date().getDay()===0?6:new Date().getDay()-1)+'-'+i]).length;document.getElementById('sessionCount').textContent=done+' / '+d.ex.length+' exercises complete';
+ document.getElementById('calBar').style.width=Math.min(100,(state.calories/2450)*100)+'%';document.getElementById('proBar').style.width=Math.min(100,(state.protein/180)*100)+'%';document.getElementById('calText').textContent=state.calories+' / 2,450 kcal';document.getElementById('proText').textContent=state.protein+' / 180 g';
+}
+function saveFuel(){state.calories=+document.getElementById('calInput').value||0;state.protein=+document.getElementById('proInput').value||0;state.carbs=+document.getElementById('carbInput').value||0;state.fat=+document.getElementById('fatInput').value||0;persist();toast('Nutrition saved')}
+function renderRecipes(){
+ let q=(document.getElementById('recipeSearch').value||'').toLowerCase(),type=document.getElementById('recipeFilter').value,focus=document.getElementById('macroFilter').value;
+ let list=recipes.filter(r=>(type==='All'||r.type===type)&&(r.name+' '+r.ingredients+' '+r.tag).toLowerCase().includes(q)&&(focus==='All'||(focus==='high'&&r.p>=35)||(focus==='lowcal'&&r.kcal<500)));
+ document.getElementById('recipeList').innerHTML=list.map((r,i)=>`<article class="card recipe"><div class="recipe-top"><div><span class="tag">${r.type}</span><h3 style="margin-top:8px">${r.name}</h3><p class="small">${r.time} · ${r.tag}</p></div><strong class="accent">${r.kcal} kcal</strong></div><div class="macroline"><span><b>${r.p}g</b> protein</span><span><b>${r.c}g</b> carbs</span><span><b>${r.f}g</b> fat</span></div><details><summary>Ingredients & method</summary><p class="small" style="margin-top:8px"><b>Ingredients:</b> ${r.ingredients}</p><p class="small"><b>Method:</b> ${r.method}</p></details><button class="btn secondary smallbtn" style="margin-top:10px" onclick="addRecipeMacros(${r.kcal},${r.p},${r.c},${r.f})">Add macros to today's log</button></article>`).join('')||'<div class="empty">No recipes match. Try another search.</div>';
+}
+function addRecipeMacros(k,p,c,f){state.calories+=k;state.protein+=p;state.carbs+=c;state.fat+=f;['calInput','proInput','carbInput','fatInput'].forEach((id,i)=>document.getElementById(id).value=[state.calories,state.protein,state.carbs,state.fat][i]);persist();toast('Recipe macros added to today')}
+function renderMobility(){document.getElementById('mobilityList').innerHTML=mobility.map((m,i)=>`<label class="exercise"><input type="checkbox" ${state.mobilityDone.includes(i)?'checked':''} onchange="toggleMobility(${i},this.checked)"><span><strong>${m[0]}</strong><span>${m[1]}</span></span></label>`).join('');document.getElementById('mobilityCount').textContent=state.mobilityDone.length+' / 6 complete'}
+function toggleMobility(i,v){state.mobilityDone=v?[...new Set([...state.mobilityDone,i])]:state.mobilityDone.filter(x=>x!==i);persist();renderMobility()}
+function resetMobility(){state.mobilityDone=[];persist();renderMobility()}
+function saveCheckin(){state.pain=+document.getElementById('painInput').value;state.painArea=document.getElementById('painArea').value;state.painNotes=document.getElementById('painNotes').value;persist();toast('Check-in saved')}
+function addProgress(){let w=+document.getElementById('weightInput').value;if(!w){toast('Enter a weight first');return}state.weight=w;state.waist=document.getElementById('waistInput').value;state.steps=+document.getElementById('stepsInput').value||0;state.sleep=+document.getElementById('sleepInput').value||0;state.weightLog.push({date:new Date().toISOString().slice(0,10),weight:w,waist:state.waist});persist();renderProgress();toast('Progress entry added')}
+function renderProgress(){
+ let data=state.weightLog.slice(-10),svg=document.getElementById('weightChart');if(!data.length){svg.innerHTML='<text x="160" y="78" text-anchor="middle" fill="#9aa89e" font-size="11">Add weigh-ins to see your trend</text>';document.getElementById('weightHistory').textContent='Current weight: '+Number(state.weight||95).toFixed(1)+' kg';return}
+ let vals=data.map(x=>x.weight),min=Math.min(...vals)-.5,max=Math.max(...vals)+.5,pts=vals.map((v,i)=>[12+i*(296/Math.max(1,vals.length-1)),130-(v-min)/(max-min)*105]);svg.innerHTML=`<line x1="8" y1="130" x2="312" y2="130" stroke="#354238"/> <polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#b5f36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#b5f36b"/>`).join('')}`;
+ document.getElementById('weightHistory').textContent=data.map(x=>x.date+': '+x.weight+' kg').join('  ·  ');
+}
+function saveReview(){state.review=document.getElementById('weeklyReview').value;persist();toast('Review saved')}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-athlete-12-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state={...defaults,...JSON.parse(r.result)};persist();init();toast('Backup imported')}catch(err){toast('That backup file could not be read')}};r.readAsText(f)}
+function clearData(){if(confirm('Clear all PROJECT ATHLETE 12 data stored on this device? Export a backup first if you want to keep it.')){localStorage.removeItem(KEY);state={...defaults};init();toast('App data cleared')}}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+init();
+</script>
+</body>
+</html>
