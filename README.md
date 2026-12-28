@@ -5,11 +5,17 @@ This is a Progressive Web App (PWA) project. It is designed for Android Chrome a
 ## Included
 - Six sections: Home, Train, Fuel, Recipes, Recover, Progress
 - Recipe cards with estimated calories, protein, carbohydrate and fat per serving
+- Exercise and mobility demonstration links (YouTube search results)
+- Recipe-specific cooking video search links
 - Add a recipe's macros directly to the daily nutrition log
 - Training checklists, workout notes, mobility checklists, back symptom check-ins
 - Weight trend chart, waist/steps/sleep tracking, weekly review
 - Local device storage and JSON backup export/import
 - Offline caching after first successful load
+
+## Video links
+- Exercise, mobility and cooking buttons open YouTube search results in a new browser tab. Choose a clear, reputable demonstration and check that it matches your exercise variation and ability.
+- These are search links, not a curated or hosted video library. Video presenters and clothing vary; the app does not currently provide a custom recurring presenter. An internet connection is needed to watch videos.
 
 ## Important
 - Data is stored locally in the browser on the device. It is not synced to an account or cloud.
